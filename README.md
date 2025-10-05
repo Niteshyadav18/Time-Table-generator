@@ -58,7 +58,7 @@ A modern, comprehensive timetable management system for educational institutions
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/ttg-system.git
+   git clone https://github.com/niteshyadav18/ttg-system.git
    cd ttg-system
    ```
 

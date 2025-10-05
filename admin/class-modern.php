@@ -48,7 +48,7 @@ $query->execute();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTG Admin - Manage Classes</title>
+    <title>ScheduleEase - Manage Classes</title>
     
     <!-- Modern UI Framework -->
     <link href="../assets/css/modern-ui.css" rel="stylesheet">

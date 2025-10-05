@@ -34,8 +34,7 @@ INSERT INTO `users` (`username`, `email`, `password_hash`, `role`, `teacher_id`)
 ('amit.desai', 'amit@college.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'teacher', 5)
 ON DUPLICATE KEY UPDATE `username` = VALUES(`username`);
 
--- 4. Add constraints to prevent scheduling conflicts
--- Ensure only one class per timeslot per class
+-- 4. Add constraints to prevent scheduling conflicts.
 ALTER TABLE `timetable` ADD CONSTRAINT `uq_class_timeslot` UNIQUE (`class_id`, `timeslot_id`);
 
 -- 5. Add helpful indexes for performance

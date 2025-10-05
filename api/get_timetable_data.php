@@ -48,7 +48,9 @@ try {
 
     echo json_encode([
         'success' => true,
-        'data' => $formattedData,
+        'data' => $for
+        
+        mattedData,
         'count' => count($formattedData),
         'timestamp' => date('c')
     ]);

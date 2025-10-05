@@ -15,7 +15,7 @@ $classList = $dbh->query("SELECT id, name FROM classes ORDER BY name")->fetchAll
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTG Admin - Timetable Management</title>
+    <title>ScheduleEase - Schedule Management</title>
     
     <!-- Modern UI Framework -->
     <link href="../assets/css/modern-ui.css" rel="stylesheet">
@@ -353,9 +353,9 @@ $classList = $dbh->query("SELECT id, name FROM classes ORDER BY name")->fetchAll
             <div class="breadcrumb">
                 <a href="dashboard-modern.php">Dashboard</a>
                 <i class="fas fa-chevron-right"></i>
-                <span>Timetable Management</span>
+                <span>Schedule Management</span>
             </div>
-            <h1 class="page-title">Timetable Management</h1>
+            <h1 class="page-title">Schedule Management</h1>
         </div>
         
         <!-- Content -->
@@ -390,7 +390,7 @@ $classList = $dbh->query("SELECT id, name FROM classes ORDER BY name")->fetchAll
                             <a href="generate_timetable.php?class_id=<?php echo $selectedClassId; ?>" 
                                class="btn-primary">
                                 <i class="fas fa-sync-alt"></i>
-                                Generate Timetable
+                                Generate Schedule
                             </a>
                             <a href="export_timetable.php?class_id=<?php echo $selectedClassId; ?>&format=csv" 
                                class="btn-success">
@@ -412,11 +412,11 @@ $classList = $dbh->query("SELECT id, name FROM classes ORDER BY name")->fetchAll
                 </form>
             </div>
             
-            <!-- Timetable Data -->
+            <!-- Schedule Data -->
             <div class="timetable-card">
                 <h2 class="card-title">
                     <i class="fas fa-calendar-alt"></i>
-                    Timetable Entries
+                    Schedule Entries
                     <?php if($selectedClassId > 0): ?>
                         <?php 
                         $selectedClass = array_filter($classList, function($c) use ($selectedClassId) {
@@ -523,7 +523,7 @@ $classList = $dbh->query("SELECT id, name FROM classes ORDER BY name")->fetchAll
                                             <?php if($selectedClassId > 0): ?>
                                                 <a href="generate_timetable.php?class_id=<?php echo $selectedClassId; ?>" class="btn-primary">
                                                     <i class="fas fa-sync-alt"></i>
-                                                    Generate Timetable Now
+                                                    Generate Schedule Now
                                                 </a>
                                             <?php endif; ?>
                                         </div>
@@ -541,7 +541,7 @@ $classList = $dbh->query("SELECT id, name FROM classes ORDER BY name")->fetchAll
     <div class="modal-overlay" id="editModal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title">Edit Timetable Entry</h3>
+                <h3 class="modal-title">Edit Schedule Entry</h3>
                 <button type="button" class="modal-close" onclick="closeModal()">
                     <i class="fas fa-times"></i>
                 </button>

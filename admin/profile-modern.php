@@ -28,7 +28,7 @@ $query->execute();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile - TTG Admin</title>
+    <title>Profile - ScheduleEase</title>
     
     <!-- Modern UI CSS -->
     <link rel="stylesheet" href="../assets/css/modern-ui.css">
@@ -36,6 +36,345 @@ $query->execute();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .main-content {
+            margin-left: 280px !important;
+            min-height: 100vh !important;
+            background: #f9fafb !important;
+            transition: margin-left 0.3s ease !important;
+            padding: 0 !important;
+        }
+        
+        .main-content.sidebar-collapsed {
+            margin-left: 80px !important;
+        }
+        
+        .content-header {
+            background: white !important;
+            padding: 24px !important;
+            border-bottom: 1px solid #e5e7eb !important;
+            margin-bottom: 24px !important;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .content-body {
+            padding: 0 24px 24px !important;
+        }
+        
+        /* Ensure body has no margin/padding that could interfere */
+        body.modern-ui {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+        }
+        
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .breadcrumb-nav a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breadcrumb-nav a:hover {
+            color: #4338ca;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .mobile-menu-btn:hover {
+            background: #f3f4f6;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            padding: 24px;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+        
+        .card-body {
+            padding: 24px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .modern-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-control {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-help {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #d946ef 100%);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mb-6 {
+            margin-bottom: 24px;
+        }
+        
+        .mr-2 {
+            margin-right: 8px;
+        }
+        
+        .text-primary {
+            color: #6366f1;
+        }
+        
+        .max-w-4xl {
+            max-width: 896px;
+        }
+        
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .space-x-6 > * + * {
+            margin-left: 24px;
+        }
+        
+        .w-24 {
+            width: 96px;
+        }
+        
+        .h-24 {
+            height: 96px;
+        }
+        
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #d946ef 100%);
+        }
+        
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        
+        .text-3xl {
+            font-size: 30px;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .text-white {
+            color: white;
+        }
+        
+        .flex-1 {
+            flex: 1;
+        }
+        
+        .text-2xl {
+            font-size: 24px;
+        }
+        
+        .text-gray-900 {
+            color: #111827;
+        }
+        
+        .text-gray-600 {
+            color: #4b5563;
+        }
+        
+        .text-gray-500 {
+            color: #6b7280;
+        }
+        
+        .text-sm {
+            font-size: 14px;
+        }
+        
+        .grid {
+            display: grid;
+        }
+        
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        
+        .gap-4 {
+            gap: 16px;
+        }
+        
+        .gap-6 {
+            gap: 24px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                margin-left: 0 !important;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .content-header {
+                padding: 16px !important;
+            }
+            
+            .content-body {
+                padding: 0 16px 16px !important;
+            }
+            
+            .card-header,
+            .card-body {
+                padding: 16px;
+            }
+            
+            .space-x-6 > * + * {
+                margin-left: 16px;
+            }
+            
+            .w-24 {
+                width: 64px;
+            }
+            
+            .h-24 {
+                height: 64px;
+            }
+            
+            .text-3xl {
+                font-size: 20px;
+            }
+        }
+    </style>
 </head>
 <body class="modern-ui">
     <!-- Include Sidebar -->

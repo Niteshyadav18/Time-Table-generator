@@ -11,7 +11,7 @@ if (strlen($_SESSION['ttgaid']==0)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTG Admin - Modern Dashboard</title>
+    <title>ScheduleEase - Dashboard</title>
     
     <!-- Modern UI Framework -->
     <link href="../assets/css/modern-ui.css" rel="stylesheet">
@@ -403,7 +403,7 @@ if (strlen($_SESSION['ttgaid']==0)) {
                         <i class="fas fa-calendar-alt"></i>
                     </div>
                     <div class="stat-number"><?php echo $totentries; ?></div>
-                    <div class="stat-label">Timetable Entries</div>
+                    <div class="stat-label">Schedule Entries</div>
                     <div class="stat-change positive">
                         <i class="fas fa-arrow-up"></i>
                         <span>Generated</span>
@@ -443,7 +443,7 @@ if (strlen($_SESSION['ttgaid']==0)) {
                     </a>
                     <a href="time-table-enhanced.php" class="action-btn">
                         <i class="fas fa-calendar-alt"></i>
-                        <span>Enhanced Timetable</span>
+                        <span>Enhanced Schedule</span>
                     </a>
                     <a href="profile-modern.php" class="action-btn">
                         <i class="fas fa-user"></i>

@@ -36,7 +36,7 @@ echo '<script>showToast("Your current password is incorrect", "error")</script>'
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Change Password - TTG Admin</title>
+    <title>Change Password - ScheduleEase</title>
     
     <!-- Modern UI CSS -->
     <link rel="stylesheet" href="../assets/css/modern-ui.css">

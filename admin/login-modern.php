@@ -32,7 +32,7 @@ echo "<script>alert('Invalid Details');</script>";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTG Admin - Modern Login</title>
+    <title>ScheduleEase - Login</title>
     
     <!-- Modern UI Framework -->
     <link href="../assets/css/modern-ui.css" rel="stylesheet">
