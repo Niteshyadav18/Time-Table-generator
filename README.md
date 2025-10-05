@@ -1,5 +1,5 @@
-# TTG - Time Table Generator 🎓
 
+<<<<<<< HEAD
 A modern, comprehensive timetable management system for educational institutions built with PHP, MySQL, and modern web technologies.
 
 ![TTG System](https://img.shields.io/badge/Version-2.0-blue.svg)
@@ -194,3 +194,5 @@ For support, email your-email@example.com or create an issue on GitHub.
 **Made with ❤️ for educational institutions worldwide**
 
 *TTG System v2.0 - Modern Timetable Management*
+=======
+>>>>>>> fe055f250cea03c1134ff3844288d9b6fef58a49

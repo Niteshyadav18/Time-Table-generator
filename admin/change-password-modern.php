@@ -2,7 +2,7 @@
 session_start();
 error_reporting(0);
 include('includes/dbconnection.php');
-if (strlen($_SESSION['ttgaid']==0)) {
+if (strlen($_SESSION['ttgaid'])==0) {
   header('location:logout.php');
   } else{
 if(isset($_POST['submit']))
@@ -72,14 +72,16 @@ echo '<script>showToast("Your current password is incorrect", "error")</script>'
 
         <!-- Content Body -->
         <div class="content-body">
-            <div class="max-w-2xl mx-auto">
+            <div class="max-w-4xl mx-auto">
                 <!-- Security Notice -->
-                <div class="alert alert-info mb-6">
-                    <div class="flex items-start">
-                        <i class="fas fa-shield-alt text-blue-500 text-xl mr-3 mt-1"></i>
-                        <div>
-                            <h4 class="font-semibold text-blue-800 mb-1">Security Notice</h4>
-                            <p class="text-blue-700 text-sm">
+                <div class="security-notice-card">
+                    <div class="security-notice-content">
+                        <div class="security-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="security-text">
+                            <h4 class="security-title">🔒 Security Notice</h4>
+                            <p class="security-description">
                                 For your security, please choose a strong password that includes uppercase letters, 
                                 lowercase letters, numbers, and special characters. Avoid using easily guessable information.
                             </p>
@@ -88,16 +90,21 @@ echo '<script>showToast("Your current password is incorrect", "error")</script>'
                 </div>
 
                 <!-- Change Password Form -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">
-                            <i class="fas fa-key text-primary mr-2"></i>
-                            Change Your Password
-                        </h3>
+                <div class="password-form-card">
+                    <div class="form-header">
+                        <div class="form-header-content">
+                            <div class="form-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="form-title-section">
+                                <h3 class="form-title">Change Your Password</h3>
+                                <p class="form-subtitle">Update your account password to keep it secure</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-body">
+                    <div class="form-body">
                         <form method="post" class="modern-form" id="changePasswordForm">
-                            <div class="space-y-6">
+                            <div class="form-grid">
                                 <div class="form-group">
                                     <label for="currentpassword" class="form-label">
                                         <i class="fas fa-lock mr-2"></i>Current Password
@@ -180,39 +187,49 @@ echo '<script>showToast("Your current password is incorrect", "error")</script>'
                 </div>
 
                 <!-- Password Requirements -->
-                <div class="card mt-6">
-                    <div class="card-header">
-                        <h3 class="card-title">
-                            <i class="fas fa-info-circle text-primary mr-2"></i>
-                            Password Requirements
-                        </h3>
+                <div class="requirements-card">
+                    <div class="requirements-header">
+                        <div class="requirements-icon">
+                            <i class="fas fa-list-check"></i>
+                        </div>
+                        <h3 class="requirements-title">Password Requirements</h3>
                     </div>
-                    <div class="card-body">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="requirement-item">
-                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                                <span>At least 8 characters long</span>
+                    <div class="requirements-grid">
+                        <div class="requirement-item">
+                            <div class="requirement-icon good">
+                                <i class="fas fa-check"></i>
                             </div>
-                            <div class="requirement-item">
-                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                                <span>Include uppercase letters (A-Z)</span>
+                            <span>At least 8 characters long</span>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-icon good">
+                                <i class="fas fa-check"></i>
                             </div>
-                            <div class="requirement-item">
-                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                                <span>Include lowercase letters (a-z)</span>
+                            <span>Include uppercase letters (A-Z)</span>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-icon good">
+                                <i class="fas fa-check"></i>
                             </div>
-                            <div class="requirement-item">
-                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                                <span>Include numbers (0-9)</span>
+                            <span>Include lowercase letters (a-z)</span>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-icon good">
+                                <i class="fas fa-check"></i>
                             </div>
-                            <div class="requirement-item">
-                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                                <span>Include special characters (!@#$%)</span>
+                            <span>Include numbers (0-9)</span>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-icon good">
+                                <i class="fas fa-check"></i>
                             </div>
-                            <div class="requirement-item">
-                                <i class="fas fa-times-circle text-red-500 mr-2"></i>
-                                <span>Avoid common passwords</span>
+                            <span>Include special characters (!@#$%)</span>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-icon warning">
+                                <i class="fas fa-exclamation"></i>
                             </div>
+                            <span>Avoid common passwords</span>
                         </div>
                     </div>
                 </div>
@@ -335,6 +352,331 @@ echo '<script>showToast("Your current password is incorrect", "error")</script>'
     </script>
 
     <style>
+        .main-content {
+            margin-left: 280px !important;
+            min-height: 100vh !important;
+            background: #f9fafb !important;
+            transition: margin-left 0.3s ease !important;
+            padding: 0 !important;
+            width: calc(100% - 280px) !important;
+            position: relative !important;
+        }
+        
+        .main-content.sidebar-collapsed {
+            margin-left: 80px !important;
+        }
+        
+        .content-header {
+            background: white !important;
+            padding: 24px !important;
+            border-bottom: 1px solid #e5e7eb !important;
+            margin-bottom: 24px !important;
+        }
+        
+        .content-body {
+            padding: 32px !important;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: calc(100vh - 120px);
+        }
+        
+        /* Security Notice Card */
+        .security-notice-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .security-notice-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        
+        .security-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .security-icon i {
+            font-size: 20px;
+            color: white;
+        }
+        
+        .security-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            margin: 0 0 8px 0;
+        }
+        
+        .security-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        /* Password Form Card */
+        .password-form-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            margin-bottom: 32px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 32px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .form-header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .form-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #6366f1 0%, #d946ef 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 8px 25px -5px rgba(99, 102, 241, 0.3);
+        }
+        
+        .form-icon i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0 0 4px 0;
+        }
+        
+        .form-subtitle {
+            color: #6b7280;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .form-body {
+            padding: 40px;
+        }
+        
+        .form-grid {
+            display: grid;
+            gap: 32px;
+        }
+        
+        .form-group {
+            position: relative;
+        }
+        
+        .form-label {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .form-label i {
+            color: #6366f1;
+            margin-right: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-help {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+        
+        /* Requirements Card */
+        .requirements-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .requirements-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 24px 32px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .requirements-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .requirements-icon i {
+            font-size: 18px;
+            color: white;
+        }
+        
+        .requirements-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+        
+        .requirements-grid {
+            padding: 32px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .requirement-item:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .requirement-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .requirement-icon.good {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .requirement-icon.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+        
+        .requirement-icon i {
+            font-size: 14px;
+        }
+        
+        .requirement-item span {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #d946ef 100%);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px 0 rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            transform: translateY(-1px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #6366f1;
+            border: 2px solid #6366f1;
+        }
+        
+        .btn-outline:hover {
+            background: #6366f1;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .form-actions {
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
         .password-input-wrapper {
             position: relative;
         }
@@ -357,26 +699,120 @@ echo '<script>showToast("Your current password is incorrect", "error")</script>'
         
         .password-strength-meter {
             width: 100%;
+            margin-top: 12px;
         }
         
         .password-strength-bar {
-            height: 4px;
+            height: 6px;
             background-color: #e5e7eb;
-            border-radius: 2px;
+            border-radius: 6px;
             transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .password-strength-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #eab308, #22c55e, #10b981);
+            border-radius: 6px;
+            transition: width 0.3s ease;
         }
         
         .password-strength-text {
-            font-size: 0.875rem;
+            font-size: 13px;
+            font-weight: 600;
             color: #6b7280;
-            margin-top: 4px;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
         }
         
-        .requirement-item {
+        .password-match-indicator {
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
-            padding: 8px 0;
-            font-size: 0.875rem;
+            gap: 6px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .content-body {
+                padding: 20px !important;
+            }
+            
+            .form-header {
+                padding: 24px 20px;
+            }
+            
+            .form-body {
+                padding: 24px 20px;
+            }
+            
+            .form-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+            
+            .requirements-grid {
+                grid-template-columns: 1fr;
+                padding: 24px 20px;
+            }
+            
+            .requirements-header {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+            
+            .security-notice-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+            
+            .form-actions .flex {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+        
+        /* Animation for form elements */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .security-notice-card,
+        .password-form-card,
+        .requirements-card {
+            animation: slideInUp 0.6s ease-out;
+        }
+        
+        .password-form-card {
+            animation-delay: 0.1s;
+        }
+        
+        .requirements-card {
+            animation-delay: 0.2s;
         }
     </style>
 </body>
